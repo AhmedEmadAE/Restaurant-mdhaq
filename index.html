@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مطعم مذاق - تجربة طعام استثنائية بأشهى المأكولات الشرقية والغربية">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>مذاق | تجربة طعام استثنائية</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="master.css">
+</head>
+
+<body>
+
+    <!-- Scroll progress -->
+    <div id="progressBar"></div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo">مذاق</div>
+            <div class="preloader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <nav class="navbar">
+            <a href="#home" class="logo">
+                <span class="logo-icon">✦</span> مذاق
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-item active">الرئيسية</a></li>
+                <li><a href="#about" class="nav-item">من نحن</a></li>
+                <li><a href="#menu" class="nav-item">القائمة</a></li>
+                <li><a href="#specials" class="nav-item">العروض</a></li>
+                <li><a href="#contact" class="nav-item">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-login" id="loginBtn" aria-label="تسجيل الدخول">دخول</button>
+                <div class="cart-container">
+                    <button class="btn-cart" id="cartBtn" aria-label="سلة الطلبات">
+                        <i class="fas fa-shopping-cart"></i><span id="cartCount">0</span>
+                    </button>
+                    <div id="cartPreview" class="cart-preview hidden">
+                        <p>السلة فارغة</p>
+                    </div>
+                </div>
+                <a href="#reserve" class="btn-reserve">
+                    <i class="fas fa-calendar-check"></i> احجز طاولة
+                </a>
+                <button class="btn-login" id="apiSettingsBtn" aria-label="إعدادات API" title="إعدادات قائمة الطعام">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="btn-darkmode" id="darkSwitch" aria-label="تبديل الوضع الداكن">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="hero-overlay"></div>
+            <div class="particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-pre-title">مرحباً بكم في</p>
+            <h1 class="hero-title">
+                طعم <span class="highlight">لا يُنسى</span>،<br>وتجربة فريدة
+            </h1>
+            <p class="hero-desc">نقدم لكم أفضل المأكولات الشرقية والغربية بأيدي أمهر الطهاة، في أجواء تجمع الأصالة
+                والعصرية.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn-primary">
+                    <span>استكشف القائمة</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <a href="#reserve" class="btn-outline">
+                    <i class="fas fa-utensils"></i> احجز مقعدك
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-num" data-target="150">0</span><span>+</span>
+                    <p>طبق متنوع</p>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-target="12">0</span><span>+</span>
+                    <p>سنة خبرة</p>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-target="50000">0</span><span>+</span>
+                    <p>عميل سعيد</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span></span>
+            <p>اسحب للأسفل</p>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT / INFO BAND ===== -->
+    <section id="about" class="about-band">
+        <div class="container">
+            <div class="band-grid">
+                <div class="band-item">
+                    <div class="band-icon"><i class="fas fa-star"></i></div>
+                    <h3>مكونات طازجة</h3>
+                    <p>نختار أجود المكونات الطازجة يومياً من أفضل الموردين المحليين.</p>
+                </div>
+                <div class="band-item">
+                    <div class="band-icon"><i class="fas fa-fire-burner"></i></div>
+                    <h3>طهاة محترفون</h3>
+                    <p>فريق من الطهاة ذوي الخبرة الدولية يحضر كل طبق بشغف واحترافية.</p>
+                </div>
+                <div class="band-item">
+                    <div class="band-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>خيارات صحية</h3>
+                    <p>نوفر قائمة متوازنة تشمل خيارات صحية ونباتية لجميع الأذواق.</p>
+                </div>
+                <div class="band-item">
+                    <div class="band-icon"><i class="fas fa-truck-fast"></i></div>
+                    <h3>توصيل سريع</h3>
+                    <p>نوصل طلبك ساخناً وطازجاً إلى باب منزلك في أسرع وقت ممكن.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">قائمتنا</span>
+                <h2>اكتشف أطباقنا <span class="highlight">المميزة</span></h2>
+                <p>تشكيلة واسعة من الأطباق المُعدَّة بعناية لإرضاء جميع الأذواق</p>
+            </div>
+
+            <!-- Filter Tabs + Search input -->
+            <div class="menu-controls">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">الجميع</button>
+                    <button class="filter-btn" data-filter="grills">مشويات</button>
+                    <button class="filter-btn" data-filter="pasta">باستا</button>
+                    <button class="filter-btn" data-filter="salads">سلطات</button>
+                    <button class="filter-btn" data-filter="desserts">حلويات</button>
+                </div>
+                <input type="text" id="menuSearch" placeholder="ابحث عن طبق..." aria-label="بحث في القائمة">
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- cards will be generated via JavaScript -->
+            </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SPECIALS / CTA ===== -->
+    <section id="specials" class="specials-section">
+        <div class="specials-bg"></div>
+        <div class="container">
+            <div class="specials-content">
+                <span class="section-badge light">عرض الأسبوع</span>
+                <h2>طاولة رومانسية <span class="highlight">لشخصين</span></h2>
+                <p>استمتع بتجربة عشاء لا تُنسى مع من تحب في أجواء خاصة وخدمة مميزة</p>
+                <ul class="specials-list">
+                    <li><i class="fas fa-check-circle"></i> مقبلات مشتركة فاخرة</li>
+                    <li><i class="fas fa-check-circle"></i> طبق رئيسي لكل شخص</li>
+                    <li><i class="fas fa-check-circle"></i> حلوى خاصة + مشروب</li>
+                    <li><i class="fas fa-check-circle"></i> تزيين الطاولة مجاناً</li>
+                </ul>
+                <div class="specials-price">
+                    <span class="old-price">400 ج.م</span>
+                    <span class="new-price">280 ج.م</span>
+                    <span class="save-badge">وفر 30%</span>
+                </div>
+                <a href="#reserve" class="btn-primary">
+                    <span>احجز الآن</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESERVATION ===== -->
+    <section id="reserve" class="reserve-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">حجوزات</span>
+                <h2>احجز <span class="highlight">طاولتك</span> الآن</h2>
+                <p>تأكد من حجزك مسبقاً لضمان أفضل تجربة لك ولعائلتك</p>
+            </div>
+            <form class="reserve-form" id="reserveForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> الاسم الكامل</label>
+                        <input type="text" id="name" placeholder="أدخل اسمك الكامل" required>
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                        <input type="tel" id="phone" placeholder="01xxxxxxxxx" required>
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date"><i class="fas fa-calendar"></i> التاريخ</label>
+                        <input type="date" id="date" required>
+                        <span class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="time"><i class="fas fa-clock"></i> الوقت</label>
+                        <input type="time" id="time" required>
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label for="guests"><i class="fas fa-users"></i> عدد الأشخاص</label>
+                        <select id="guests">
+                            <option value="1">شخص واحد</option>
+                            <option value="2" selected>شخصان</option>
+                            <option value="3-4">3 - 4 أشخاص</option>
+                            <option value="5-8">5 - 8 أشخاص</option>
+                            <option value="9+">9 أشخاص فأكثر</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check"></i> تأكيد الحجز
+                </button>
+                <div class="form-success" id="formSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <p>تم استلام طلب حجزك! سنتواصل معك قريباً لتأكيده.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">آراء العملاء</span>
+                <h2>ماذا يقول <span class="highlight">زبائننا</span></h2>
+            </div>
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <p>"تجربة رائعة من البداية للنهاية! الطعام لذيذ جداً والخدمة ممتازة. سأعود بالتأكيد مع عائلتي."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">أ</div>
+                        <div class="reviewer-info">
+                            <strong>أحمد محمود</strong>
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <p>"أكلت في كثير من المطاعم ولكن مذاق له طعم مختلف تماماً. المشويات المشكلة هي الأفضل التي تذوقتها!"
+                    </p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">س</div>
+                        <div class="reviewer-info">
+                            <strong>سارة عادل</strong>
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <p>"احتفلنا بعيد زواجنا هنا وكانت الأجواء رائعة جداً. فريق العمل كريم ومتعاون. شكراً مذاق!"</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">م</div>
+                        <div class="reviewer-info">
+                            <strong>محمد وريم</strong>
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-dots" id="sliderDots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">✦ مذاق</div>
+                    <p>مطعم مذاق — حيث يلتقي الشغف بالطعم الأصيل. نقدم أفضل التجارب الغذائية منذ عام 2014.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="انستغرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-col">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#menu">القائمة</a></li>
+                        <li><a href="#specials">العروض</a></li>
+                        <li><a href="#reserve">الحجز</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h4>أوقات العمل</h4>
+                    <ul class="hours-list">
+                        <li><span>السبت – الخميس</span><span>12:00 – 1:00 صباحاً</span></li>
+                        <li><span>الجمعة</span><span>2:00 – 1:00 صباحاً</span></li>
+                    </ul>
+                </div>
+                    <div class="footer-contact-col">
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> <a href="tel:01234567890">0123 456 7890</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:hello@mazak.com">hello@mazak.com</a></li>
+                        <li><i class="fas fa-location-dot"></i> 12 شارع النيل، القاهرة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-newsletter">
+                <h4>اشترك في نشرتنا</h4>
+                <form id="newsletterForm">
+                    <input type="email" id="newsletterEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    <p class="newsletter-success" id="newsletterSuccess">تم الاشتراك! شكرًا لك.</p>
+                </form>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 مطعم مذاق — جميع الحقوق محفوظة. صُنع بـ <span class="heart">❤</span> في مصر</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="backTop" aria-label="العودة للأعلى">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Login / Register modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content auth-content">
+            <button class="modal-close" aria-label="إغلاق">&times;</button>
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">كلمة المرور</label>
+                    <input type="password" id="loginPass" required>
+                </div>
+                <button type="submit" class="btn-primary">دخول</button>
+            </form>
+            <p>ليس لديك حساب؟ <a href="#" id="showRegister">سجل الآن</a></p>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content auth-content">
+            <button class="modal-close" aria-label="إغلاق">&times;</button>
+            <h2>إنشاء حساب</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regEmail">البريد الإلكتروني</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPass">كلمة المرور</label>
+                    <input type="password" id="regPass" required>
+                </div>
+                <button type="submit" class="btn-primary">تسجيل</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin section -->
+    <section id="adminSection" class="admin-section hidden">
+        <div class="container">
+            <h2>لوحة التحكم - الطلبات</h2>
+            <table id="ordersTable">
+                <thead>
+                    <tr><th>المستخدم</th><th>المنتجات</th><th>الإجمالي</th><th>الوقت</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- removed map from here; it will be placed after footer -->
+
+    <!-- WhatsApp link -->
+    <a href="https://wa.me/201234567890" class="whatsapp-btn" target="_blank" aria-label="واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js.js"></script>
+
+    <!-- Cart modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-content">
+            <button class="modal-close" aria-label="إغلاق">&times;</button>
+            <h2>سلة الطلبات</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                الإجمالي: <span id="cartTotal">0</span> ج.م
+            </div>
+            <div class="cart-actions">
+                <button class="btn-primary" id="checkoutBtn">إتمام الطلب</button>
+                <button class="btn-secondary" id="payBtn">الدفع</button>
+                <button class="btn-secondary" id="deliveryBtn">خدمة التوصيل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- خريطة أزيلت بناءً على الطلب -->
+    <!-- Delivery modal -->
+    <div id="deliveryModal" class="modal">
+        <div class="modal-content delivery-content">
+            <button class="modal-close" aria-label="إغلاق">&times;</button>
+            <h2>معلومات التوصيل</h2>
+            <form id="deliveryForm">
+                <div class="form-group">
+                    <label for="delName">اسم المستلم</label>
+                    <input type="text" id="delName" required>
+                </div>
+                <div class="form-group">
+                    <label for="delAddress">العنوان</label>
+                    <input type="text" id="delAddress" required>
+                </div>
+                <div class="form-group">
+                    <label for="delPhone">رقم الهاتف</label>
+                    <input type="tel" id="delPhone" required>
+                </div>
+                <button type="submit" class="btn-primary">طلب التوصيل</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- API Settings Modal -->
+    <div id="apiSettingsModal" class="modal">
+        <div class="modal-content auth-content">
+            <button class="modal-close" aria-label="إغلاق">&times;</button>
+            <h2>⚙️ إعدادات API</h2>
+            <p style="color: var(--text-muted); font-size: var(--fs-sm); margin: 1rem 0;">
+                للحصول على قائمة طعام حقيقية من Spoonacular، أضف مفتاح API الخاص بك
+            </p>
+            <form id="apiKeyForm">
+                <div class="form-group">
+                    <label for="apiKeyInput">مفتاح Spoonacular API</label>
+                    <input type="text" id="apiKeyInput" placeholder="قم بلصق مفتاح API الخاص بك هنا" style="font-family: monospace; font-size: 0.85rem;">
+                    <small style="color: var(--text-muted); display: block; margin-top: 0.5rem;">
+                        📌 احصل على مفتاح مجاني من: <a href="https://spoonacular.com/food-api/console/" target="_blank" style="color: var(--gold);">spoonacular.com</a>
+                        (150 طلب يومي مجاني)
+                    </small>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">حفظ المفتاح</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
